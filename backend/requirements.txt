@@ -1,0 +1,57 @@
+# FacePrint Backend — Python Dependencies
+# Install with: pip install -r requirements.txt
+#
+# GPU note: if you have an NVIDIA GPU, install torch with CUDA first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# Then install the rest:
+#   pip install -r requirements.txt
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12        # file upload support
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# ── AI / Computer Vision ─────────────────────────────────────────────────────
+# Face detection + ArcFace embedding
+insightface==0.7.3
+onnxruntime==1.20.1             # CPU inference; use onnxruntime-gpu for CUDA
+
+# Person detection
+ultralytics==8.3.51             # YOLOv11 (auto-downloads weights on first run)
+
+# Body pose estimation
+mediapipe==0.10.18
+
+# Full-image embedding
+open-clip-torch==2.29.0
+
+# Core ML
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+Pillow==11.0.0
+scipy==1.14.1
+
+# PyTorch (CPU by default — see GPU note above)
+torch>=2.1.0
+torchvision>=0.16.0
+
+# ── Vector Search ─────────────────────────────────────────────────────────────
+faiss-cpu==1.9.0                # swap for faiss-gpu if CUDA available
+
+# Optional: Milvus client (only needed if VECTOR_BACKEND=milvus)
+# pymilvus==2.4.8
+
+# ── Database ──────────────────────────────────────────────────────────────────
+asyncpg==0.30.0
+sqlalchemy[asyncio]==2.0.36
+alembic==1.14.0
+
+# ── Cache ─────────────────────────────────────────────────────────────────────
+redis[hiredis]==5.2.1
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+httpx==0.28.1
+aiofiles==24.1.0
