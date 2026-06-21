@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { AnalysisResponse } from "@/lib/types";
+import type { AnalysisResponse, PipelineTiming } from "@/lib/types";
 
 const STEPS = [
   { name: "Person detection (YOLOv11)", key: "person_detection_ms" },
@@ -42,8 +42,8 @@ export default function PipelinePanel({ isAnalyzing, result }: Props) {
         {STEPS.map((step, i) => {
           const done = result != null || i < activeStep;
           const active = !result && i === activeStep;
-          const tkey = step.key as keyof typeof timing;
-          const ms = timing && tkey ? timing[tkey] : null;
+          const tkey = step.key as keyof PipelineTiming;
+          const ms = timing && tkey ? (timing[tkey] as number) : null;
           return (
             <div key={i} className="flex items-center gap-2.5 py-1.5 border-b border-white/[0.04] last:border-0">
               <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold flex-shrink-0
