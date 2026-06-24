@@ -70,3 +70,11 @@ Visit: `http://localhost:3000` in your Android browser.
 - **Out of Memory:** AI models require significant RAM. Close other apps.
 - **Slow Inference:** Running deep learning models on mobile CPUs will take 5–15 seconds per analysis.
 - **Port Access:** If you can't access `localhost:3000`, try your internal IP (e.g., `192.168.x.x:3000`).
+
+### Common Error: `Undefined variable android_ndk_path`
+If you see errors related to `android_ndk_path` or `better-sqlite3` failing to install, it means you are likely running `npm install` **directly in Termux** instead of inside the **Ubuntu proot environment**.
+
+**Fix:**
+1. Ensure you have logged into Ubuntu: `proot-distro login ubuntu`
+2. Navigate to the project folder *inside* Ubuntu.
+3. Run `npm install` there. The Ubuntu environment provides a standard Linux userspace that avoids most Termux-specific native compilation issues.
